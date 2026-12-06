@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>srv050.dyn.oulu.net</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px;
+           background: #11111b; color: #cdd6f4; font-family: system-ui, sans-serif; }
+    main { max-width: 560px; border-left: 4px solid #a6e3a1; padding: 8px 24px; }
+    h1 { color: #a6e3a1; margin: 0 0 0.5rem; font-size: 1.8rem; overflow-wrap: anywhere; }
+    p { line-height: 1.6; }
+    code { background: #1e1e2e; padding: 1px 5px; border-radius: 4px; }
+    a { color: #94e2d5; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>srv050.dyn.oulu.net</h1>
+    <p>Virtual host 1 on server A. You opened this page over <strong id="tapa">HTTP or HTTPS</strong>.</p>
+    <p>HTTPS uses the wildcard certificate for <code>*.dyn.oulu.net</code>.
+       The files come from <code>/var/www/srv050.dyn.oulu.net</code>.</p>
+    <p>The same server also answers as
+       <a href="http://fip-195-148-20-88.kaj.poutavm.fi">fip-195-148-20-88.kaj.poutavm.fi</a>,
+       with a different page.</p>
+  </main>
+  <script>
+    document.getElementById("tapa").textContent =
+      location.protocol === "https:" ? "HTTPS (the lock is in the address bar)" : "plain HTTP";
+  </script>
+</body>
+</html>

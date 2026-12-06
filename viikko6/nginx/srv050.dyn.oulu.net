@@ -1,0 +1,20 @@
+# Viikko 6: srv050.dyn.oulu.net, HTTP ja HTTPS (wildcard *.dyn.oulu.net)
+# Asennettu: /etc/nginx/sites-available/srv050.dyn.oulu.net + linkki sites-enabled/
+server {
+    listen 80;
+    listen [::]:80;
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name srv050.dyn.oulu.net;
+
+    ssl_certificate     /etc/ssl/certs/dyn.oulu.net.pem;
+    ssl_certificate_key /etc/ssl/private/dyn.oulu.net.key;
+
+    root /var/www/srv050.dyn.oulu.net;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}

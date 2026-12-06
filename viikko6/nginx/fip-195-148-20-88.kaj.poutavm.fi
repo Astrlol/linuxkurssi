@@ -1,0 +1,14 @@
+# Viikko 6: CSC:n nimi palvelimen julkiselle IP:lle, vain HTTP
+# Asennettu: /etc/nginx/sites-available/fip-195-148-20-88.kaj.poutavm.fi + linkki sites-enabled/
+server {
+    listen 80;
+    listen [::]:80;
+    server_name fip-195-148-20-88.kaj.poutavm.fi;
+
+    root /var/www/fip-195-148-20-88.kaj.poutavm.fi;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}
